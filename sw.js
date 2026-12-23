@@ -1,4 +1,4 @@
-const VERSION = "202612232313";
+const VERSION = "202612232321";
 const CACHE = `gbp-vault-${VERSION}`;
 const SHELL = ["./", "./index.html", "./vault.css", "./vault.js", "./manifest.webmanifest", "./assets/icon.svg", "./assets/icon-192.png", "./assets/icon-512.png"];
 
