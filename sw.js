@@ -1,4 +1,4 @@
-const VERSION = "202612231932";
+const VERSION = "202612232018";
 const CACHE = `gbp-vault-${VERSION}`;
 const SHELL = ["./", "./index.html", "./vault.css", "./vault.js", "./manifest.webmanifest", "./assets/icon.svg", "./assets/icon-192.png", "./assets/icon-512.png"];
 
@@ -29,6 +29,14 @@ self.addEventListener("fetch", (e) => {
         }
         return res;
       })
-      .catch(async () => (await caches.match(req)) || (await caches.match("./index.html"))),
+      .catch(async () => {
+        const cached = await caches.match(req);
+        if (cached) return cached;
+        if (req.mode === "navigate") {
+          const fallback = await caches.match("./index.html");
+          if (fallback) return fallback;
+        }
+        return new Response("Offline", { status: 503, statusText: "Offline" });
+      }),
   );
 });

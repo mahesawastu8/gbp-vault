@@ -24,6 +24,8 @@
       const show = passInput.type === "password";
       passInput.type = show ? "text" : "password";
       togglePass.textContent = show ? "Tutup" : "Lihat";
+      togglePass.setAttribute("aria-pressed", show ? "true" : "false");
+      togglePass.setAttribute("aria-label", show ? "Sembunyikan kunci akses" : "Tampilkan kunci akses");
     });
   }
 
@@ -41,8 +43,8 @@
     return new Promise((resolve, reject) => {
       const tx = db.transaction(STORE, "readwrite");
       tx.objectStore(STORE).put({ key: keyObj, saltB64 }, KEY_ID);
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
+      tx.oncomplete = () => { db.close(); resolve(); };
+      tx.onerror = () => { db.close(); reject(tx.error); };
     });
   }
 
@@ -52,8 +54,8 @@
       return await new Promise((resolve, reject) => {
         const tx = db.transaction(STORE, "readonly");
         const req = tx.objectStore(STORE).get(KEY_ID);
-        req.onsuccess = () => resolve(req.result || null);
-        req.onerror = () => reject(req.error);
+        req.onsuccess = () => { db.close(); resolve(req.result || null); };
+        req.onerror = () => { db.close(); reject(req.error); };
       });
     } catch {
       return null;
@@ -66,8 +68,8 @@
       await new Promise((resolve) => {
         const tx = db.transaction(STORE, "readwrite");
         tx.objectStore(STORE).delete(KEY_ID);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => resolve();
+        tx.oncomplete = () => { db.close(); resolve(); };
+        tx.onerror = () => { db.close(); resolve(); };
       });
     } catch {}
   }
