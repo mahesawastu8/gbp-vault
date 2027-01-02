@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https://api.github.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0a1424" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f9fc" media="(prefers-color-scheme: light)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Ruang Kerja">
+<title>Ruang Kerja Pribadi</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="./assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<link rel="stylesheet" href="./vault.css">
+</head>
+<body>
+<main class="gate" id="vaultGate">
+  <section class="card" aria-labelledby="gateTitle">
+    <div class="mark" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    </div>
+    <h1 id="gateTitle">Ruang Kerja Pribadi</h1>
+    <p class="sub">Terenkripsi AES-256-GCM. Masukkan kunci akses untuk membuka di perangkat ini.</p>
+    <form id="unlockForm">
+      <input class="visually-hidden" type="text" name="username" autocomplete="username" value="ruang-kerja-pribadi" readonly tabindex="-1" aria-hidden="true">
+      <div class="field">
+        <label for="passInput">Kunci Akses</label>
+        <div class="input-row">
+          <input id="passInput" name="password" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required placeholder="Masukkan kunci akses" aria-describedby="gateStatus">
+          <button type="button" class="eye" id="togglePass" aria-controls="passInput" aria-pressed="false" aria-label="Tampilkan kunci akses">Lihat</button>
+        </div>
+      </div>
+      <label class="remember">
+        <input id="rememberDevice" type="checkbox">
+        <span>Ingat di perangkat pribadi ini (kunci non-ekstrak disimpan lokal)</span>
+      </label>
+      <button type="submit" class="submit" id="unlockBtn">Buka Ruang Kerja</button>
+      <p class="status" id="gateStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+    </form>
+  </section>
+</main>
+<script defer src="./vault.js"></script>
+</body>
+</html>
